@@ -4,3 +4,5 @@ Original Hebrew RTL workout tracker. Four templates, local IndexedDB, JSON backu
 Workout overview provides direct navigation and completed-set counts. Historical seed JSON with null dates merges into current history. CSV export can be imported into Google Sheets.
 
 Version 1.4 improves import diagnostics and avoids stale navigation caches.
+
+Version 1.5 automatically completes a set and resets rest on each valid rep edit; clear the input to undo. Improved mobile alignment.
