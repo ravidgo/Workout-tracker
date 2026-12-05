@@ -6,3 +6,5 @@ Workout overview provides direct navigation and completed-set counts. Historical
 Version 1.4 improves import diagnostics and avoids stale navigation caches.
 
 Version 1.5 automatically completes a set and resets rest on each valid rep edit; clear the input to undo. Improved mobile alignment.
+
+Version 1.6: optional automatic Google Sheets backup with verified acknowledgement and conflict protection. See [setup guide](GOOGLE-SHEETS.md).
