@@ -1,2 +1,4 @@
 # SET
 Original Hebrew RTL workout tracker. Four templates, local IndexedDB, JSON backup, offline PWA. No personal weights or historical results are shipped. Enable GitHub Pages from main / root, then add to Home Screen in Safari. iOS may suspend JavaScript while locked; the timer uses wall-clock elapsed time and updates on return. Persistent storage is browser-controlled; export backups regularly.
+
+Workout overview provides direct navigation and completed-set counts. Historical seed JSON with null dates merges into current history. CSV export can be imported into Google Sheets.
