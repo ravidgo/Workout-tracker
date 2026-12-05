@@ -30,3 +30,5 @@ Version 2.5: restores the 2.3 interface, retaining only the borderless exercise 
 Optional visual previews: ?theme=minimal, ?theme=performance, ?theme=soft. Default design remains v2.5. All previews share the same local workout data and cloud connection; no separate installations needed. The URL controls the preview only.
 
 Version 2.6: locally hosted OFL-licensed Heebo (Hebrew) and Inter (Latin and numerals), cached for offline use. Original layout, design previews, and application logic unchanged.
+
+Version 2.7: restores native system typography; adds opt-in Studio, Instrument and Signal previews. Default layout remains the original borderless-overview design. No workout or cloud logic changed.
