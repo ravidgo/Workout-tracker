@@ -12,3 +12,5 @@ Version 1.6: optional automatic Google Sheets backup with verified acknowledgeme
 Version 1.7: dedicated app-created spreadsheet with drive.file-only manifest, hashed server-side credential, rotation/revocation, literal cell writes and CSP. Requires a new standalone Apps Script setup. See GOOGLE-SHEETS.md.
 
 Version 1.8: visible connection progress and diagnostics; UUID fallback for older browsers.
+
+Version 1.9 accepts deployment IDs and normalizes copied Google deployment URLs to the exact allowed Google origin.
