@@ -24,3 +24,5 @@ Version 2.2: previous reps come from one most recent workout with actual reps fo
 Version 2.3: exercise-level sequence record at the same weight and number of fully completed sets, ranked by total reps; live new record indicator; ties are not new records.
 
 Version 2.4: visual refresh with a refined dark/lime identity, clearer workout progress, exercise cards and rest controls. No changes to data, record calculations, or cloud protocol.
+
+Version 2.5: restores the 2.3 interface, retaining only the borderless exercise overview. Workout logic and cloud connection unchanged.
