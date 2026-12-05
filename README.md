@@ -22,3 +22,5 @@ Version 2.1: previous reps are the latest actual value per set at the same exerc
 Version 2.2: previous reps come from one most recent workout with actual reps for the same exercise and weight. Missing sets remain blank; no mixing across workouts.
 
 Version 2.3: exercise-level sequence record at the same weight and number of fully completed sets, ranked by total reps; live new record indicator; ties are not new records.
+
+Version 2.4: visual refresh with a refined dark/lime identity, clearer workout progress, exercise cards and rest controls. No changes to data, record calculations, or cloud protocol.
