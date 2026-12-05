@@ -20,3 +20,5 @@ Version 2.0: optional setup fragment #setup=DEPLOYMENT_ID pre-fills a validated 
 Version 2.1: previous reps are the latest actual value per set at the same exercise and weight, skipping missing entries and ordering dated history chronologically; undated historical seed entries precede dated workouts.
 
 Version 2.2: previous reps come from one most recent workout with actual reps for the same exercise and weight. Missing sets remain blank; no mixing across workouts.
+
+Version 2.3: exercise-level sequence record at the same weight and number of fully completed sets, ranked by total reps; live new record indicator; ties are not new records.
