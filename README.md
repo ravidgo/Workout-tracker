@@ -16,3 +16,5 @@ Version 1.8: visible connection progress and diagnostics; UUID fallback for olde
 Version 1.9 accepts deployment IDs and normalizes copied Google deployment URLs to the exact allowed Google origin.
 
 Version 2.0: optional setup fragment #setup=DEPLOYMENT_ID pre-fills a validated Google endpoint without persisting any specific deployment in the public repository.
+
+Version 2.1: previous reps are the latest actual value per set at the same exercise and weight, skipping missing entries and ordering dated history chronologically; undated historical seed entries precede dated workouts.
