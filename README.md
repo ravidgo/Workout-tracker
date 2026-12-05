@@ -10,3 +10,5 @@ Version 1.5 automatically completes a set and resets rest on each valid rep edit
 Version 1.6: optional automatic Google Sheets backup with verified acknowledgement and conflict protection. See [setup guide](GOOGLE-SHEETS.md).
 
 Version 1.7: dedicated app-created spreadsheet with drive.file-only manifest, hashed server-side credential, rotation/revocation, literal cell writes and CSP. Requires a new standalone Apps Script setup. See GOOGLE-SHEETS.md.
+
+Version 1.8: visible connection progress and diagnostics; UUID fallback for older browsers.
