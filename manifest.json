@@ -1,12 +1,14 @@
 {
   "id": "./",
-  "name": "SET Workout Tracker",
+  "name": "SET — יומן אימונים",
   "short_name": "SET",
+  "lang": "he",
+  "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111216",
-  "theme_color": "#111216",
+  "background_color": "#101411",
+  "theme_color": "#101411",
   "icons": [
     {
       "src": "icon.svg",
