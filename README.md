@@ -14,3 +14,5 @@ Version 1.7: dedicated app-created spreadsheet with drive.file-only manifest, ha
 Version 1.8: visible connection progress and diagnostics; UUID fallback for older browsers.
 
 Version 1.9 accepts deployment IDs and normalizes copied Google deployment URLs to the exact allowed Google origin.
+
+Version 2.0: optional setup fragment #setup=DEPLOYMENT_ID pre-fills a validated Google endpoint without persisting any specific deployment in the public repository.
