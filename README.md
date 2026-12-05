@@ -26,3 +26,5 @@ Version 2.3: exercise-level sequence record at the same weight and number of ful
 Version 2.4: visual refresh with a refined dark/lime identity, clearer workout progress, exercise cards and rest controls. No changes to data, record calculations, or cloud protocol.
 
 Version 2.5: restores the 2.3 interface, retaining only the borderless exercise overview. Workout logic and cloud connection unchanged.
+
+Optional visual previews: ?theme=minimal, ?theme=performance, ?theme=soft. Default design remains v2.5. All previews share the same local workout data and cloud connection; no separate installations needed. The URL controls the preview only.
