@@ -34,3 +34,5 @@ Version 2.6: locally hosted OFL-licensed Heebo (Hebrew) and Inter (Latin and num
 Version 2.7: restores native system typography; adds opt-in Studio, Instrument and Signal previews. Default layout remains the original borderless-overview design. No workout or cloud logic changed.
 
 Version 2.8: Studio is the default design. The opening workout exercise overview uses whitespace instead of divider lines. Alternative preview links remain available; workout logic and cloud backup unchanged.
+
+Version 2.9: Studio open set layout with pill-shaped plus/minus controls, small completion indicator and a single separator between exercises. Workout logic unchanged.
