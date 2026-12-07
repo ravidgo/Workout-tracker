@@ -36,3 +36,5 @@ Version 2.7: restores native system typography; adds opt-in Studio, Instrument a
 Version 2.8: Studio is the default design. The opening workout exercise overview uses whitespace instead of divider lines. Alternative preview links remain available; workout logic and cloud backup unchanged.
 
 Version 2.9: Studio open set layout with pill-shaped plus/minus controls, small completion indicator and a single separator between exercises. Workout logic unchanged.
+
+Version 3.0: optional rest Web Push integration, private Cloudflare Worker source and deployment instructions in PUSH.md. Requires deployment before use.
