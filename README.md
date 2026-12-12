@@ -42,3 +42,5 @@ Version 3.0: optional rest Web Push integration, private Cloudflare Worker sourc
 Version 3.1: authenticated push delivery diagnostics (scheduling versus Apple acceptance, rejection, encryption or network error); omit explicit Content-Length when sending via Workers fetch.
 
 Version 3.2: native Web Crypto RFC 8291 encryption and ES256 VAPID signing instead of Node web-push; explicit key-pair validation and non-secret error codes. Existing credentials unchanged.
+
+Version 3.3: rest push credentials can be updated while subscribed; local unsubscribe is not blocked by expired server credentials. Validates public key presence and detects rotated subscription keys. No changes to workouts or Google backup.
