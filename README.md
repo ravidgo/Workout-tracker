@@ -44,3 +44,5 @@ Version 3.1: authenticated push delivery diagnostics (scheduling versus Apple ac
 Version 3.2: native Web Crypto RFC 8291 encryption and ES256 VAPID signing instead of Node web-push; explicit key-pair validation and non-secret error codes. Existing credentials unchanged.
 
 Version 3.3: rest push credentials can be updated while subscribed; local unsubscribe is not blocked by expired server credentials. Validates public key presence and detects rotated subscription keys. No changes to workouts or Google backup.
+
+Version 3.4: removes concurrency lock across crypto and network I/O, uses sequence-checked storage transactions, separates encryption from transmission status, detects interrupted work and avoids overwriting newer timers.

@@ -23,5 +23,47 @@ async function makePush(subscription,env){
 }
 
 export default {async fetch(req,env){try{if(req.headers.get('Origin')!==ORIGIN)return reply({error:'origin'},403);if(req.method==='OPTIONS')return new Response(null,{status:204,headers});if(req.method!=='POST')return reply({error:'method'},405);if(!env.SET_TOKEN||req.headers.get('Authorization')!=='Bearer '+env.SET_TOKEN)return reply({error:'auth'},401);const path=new URL(req.url).pathname;if(path==='/key')return reply({publicKey:env.VAPID_PUBLIC_KEY});if(path!=='/rest'&&path!=='/status')return reply({error:'path'},404);const raw=await req.text();if(raw.length>8000)return reply({error:'size'},413);const b=JSON.parse(raw);if(path==='/status'){if(typeof b.id!=='string'||!/^[a-f0-9-]{36}$/.test(b.id))return reply({error:'invalid'},400);const stub=env.REST.get(env.REST.idFromName(b.id));const r=await stub.fetch('https://internal/status');return reply(await r.json(),r.status)}if(!validateRest(b,Date.now()))return reply({error:'invalid'},400);const stub=env.REST.get(env.REST.idFromName(b.id));const r=await stub.fetch('https://internal/rest',{method:'POST',body:JSON.stringify(b)});return reply(await r.json(),r.status)}catch{return reply({error:'server'},500)}}};
-export class RestAlarm extends DurableObject{constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.env=env}async fetch(req){if(new URL(req.url).pathname==='/status')return Response.json(await this.ctx.storage.get('delivery')||{state:'none'});const b=await req.json();return this.ctx.blockConcurrencyWhile(async()=>{const last=await this.ctx.storage.get('seq')||0;if(b.seq<=last)return Response.json({ok:true,stale:true});await this.ctx.storage.put('seq',b.seq);if(b.due===null){await this.ctx.storage.deleteAlarm();await this.ctx.storage.delete('job');await this.ctx.storage.put('delivery',{state:'cancelled',seq:b.seq});return Response.json({ok:true})}await this.ctx.storage.put('job',{due:b.due,seq:b.seq,subscription:b.subscription});await this.ctx.storage.put('delivery',{state:'scheduled',due:b.due,seq:b.seq});await this.ctx.storage.setAlarm(Math.max(Date.now(),b.due));return Response.json({ok:true})})}
-async alarm(){await this.ctx.blockConcurrencyWhile(async()=>{const job=await this.ctx.storage.get('job');if(!job)return;const now=Date.now();if(job.due>now){await this.ctx.storage.setAlarm(job.due);return}const report=async(state,extra={})=>this.ctx.storage.put('delivery',{state,seq:job.seq,due:job.due,at:Date.now(),...extra});if(now-job.due>60000){await report('expired');await this.ctx.storage.delete('job');return}await report('sending');let details;try{details=await makePush(job.subscription,this.env)}catch(e){await report('key_or_encryption_error',{reason:['vapid_key_invalid','vapid_pair_mismatch','payload_encryption_error'].includes(e.message)?e.message:'crypto_error'});await this.ctx.storage.delete('job');return}try{const h=new Headers(details.headers);h.delete('Content-Length');const response=await fetch(details.endpoint,{method:'POST',headers:h,body:details.body,redirect:'error',signal:AbortSignal.timeout(8000)});if(response.ok){await report('accepted',{code:response.status});await this.ctx.storage.delete('job');return}let reason='';try{const body=await response.json();const candidate=body.reason;if(typeof candidate==='string'&&/^[A-Za-z][A-Za-z0-9_ -]{0,79}$/.test(candidate))reason=candidate}catch{}await report('rejected',{code:response.status,reason});if(response.status===429||response.status>=500)throw Error('Temporary push failure');await this.ctx.storage.delete('job')}catch(e){if(e.message!=='Temporary push failure')await report('network_error');throw Error('Temporary push failure')}})}}
+export class RestAlarm extends DurableObject {
+ constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.env=env}
+ async fetch(req){
+  const storage=this.ctx.storage;
+  if(new URL(req.url).pathname==='/status'){
+   const d=await storage.get('delivery')||{state:'none'};
+   if(['encrypting','sending'].includes(d.state)&&Date.now()-d.at>25000)return Response.json({...d,state:'interrupted',reason:d.state});
+   return Response.json(d);
+  }
+  const b=await req.json();
+  return storage.transaction(async tx=>{
+   const last=await tx.get('seq')||0;
+   if(b.seq<=last)return Response.json({ok:true,stale:true});
+   await tx.put('seq',b.seq);
+   if(b.due===null){await tx.deleteAlarm();await tx.delete('job');await tx.put('delivery',{state:'cancelled',seq:b.seq});return Response.json({ok:true})}
+   await tx.put('job',{due:b.due,seq:b.seq,subscription:b.subscription});
+   await tx.put('delivery',{state:'scheduled',due:b.due,seq:b.seq});
+   await tx.setAlarm(Math.max(Date.now(),b.due));return Response.json({ok:true});
+  });
+ }
+ async alarm(){
+  const storage=this.ctx.storage,job=await storage.get('job');if(!job)return;
+  const now=Date.now();
+  const report=(state,extra={},finish=false)=>storage.transaction(async tx=>{
+   const current=await tx.get('job');if(!current||current.seq!==job.seq)return false;
+   await tx.put('delivery',{state,seq:job.seq,due:job.due,at:Date.now(),...extra});
+   if(finish)await tx.delete('job');
+   return true;
+  });
+  if(job.due>now){await storage.transaction(async tx=>{const cur=await tx.get('job');if(cur?.seq===job.seq)await tx.setAlarm(job.due)});return}
+  if(now-job.due>60000){await report('expired',{},true);return}
+  if(!await report('encrypting'))return;
+  let details;
+  try{details=await makePush(job.subscription,this.env)}
+  catch(e){await report('key_or_encryption_error',{reason:['vapid_key_invalid','vapid_pair_mismatch','payload_encryption_error'].includes(e.message)?e.message:'crypto_error'},true);return}
+  if(!await report('sending'))return;
+  try{
+   const response=await fetch(details.endpoint,{method:'POST',headers:details.headers,body:details.body,redirect:'error',signal:AbortSignal.timeout(8000)});
+   if(response.ok){await report('accepted',{code:response.status},true);return}
+   let reason='';try{const body=await response.json();if(typeof body.reason==='string'&&/^[A-Za-z][A-Za-z0-9_ -]{0,79}$/.test(body.reason))reason=body.reason}catch{}
+   await report('rejected',{code:response.status,reason},true);
+  }catch{await report('network_error',{},true)}
+ }
+}
