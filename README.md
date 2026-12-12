@@ -46,3 +46,5 @@ Version 3.2: native Web Crypto RFC 8291 encryption and ES256 VAPID signing inste
 Version 3.3: rest push credentials can be updated while subscribed; local unsubscribe is not blocked by expired server credentials. Validates public key presence and detects rotated subscription keys. No changes to workouts or Google backup.
 
 Version 3.4: removes concurrency lock across crypto and network I/O, uses sequence-checked storage transactions, separates encryption from transmission status, detects interrupted work and avoids overwriting newer timers.
+
+Version 3.5: classified, non-secret outbound transport diagnostics and 15-second request timeout. No change to credentials.

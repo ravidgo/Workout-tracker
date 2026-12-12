@@ -60,10 +60,10 @@ export class RestAlarm extends DurableObject {
   catch(e){await report('key_or_encryption_error',{reason:['vapid_key_invalid','vapid_pair_mismatch','payload_encryption_error'].includes(e.message)?e.message:'crypto_error'},true);return}
   if(!await report('sending'))return;
   try{
-   const response=await fetch(details.endpoint,{method:'POST',headers:details.headers,body:details.body,redirect:'error',signal:AbortSignal.timeout(8000)});
+   const response=await fetch(details.endpoint,{method:'POST',headers:details.headers,body:details.body,redirect:'error',signal:AbortSignal.timeout(15000)});
    if(response.ok){await report('accepted',{code:response.status},true);return}
    let reason='';try{const body=await response.json();if(typeof body.reason==='string'&&/^[A-Za-z][A-Za-z0-9_ -]{0,79}$/.test(body.reason))reason=body.reason}catch{}
    await report('rejected',{code:response.status,reason},true);
-  }catch{await report('network_error',{},true)}
+  }catch(e){const m=String(e?.message||'');const reason=e?.name==='TimeoutError'||e?.name==='AbortError'||/timed? ?out|timeout/i.test(m)?'timeout':/network connection lost|connection reset|socket hang up/i.test(m)?'connection_lost':/redirect/i.test(m)?'redirect_rejected':/dns|resolve/i.test(m)?'dns_failure':/tls|certificate|ssl/i.test(m)?'tls_failure':/not implemented|not supported/i.test(m)?'runtime_unsupported':/header|content-length/i.test(m)?'invalid_header':/fetch failed|failed to fetch/i.test(m)?'fetch_failed':'unknown_transport_error';await report('network_error',{reason},true)}
  }
 }
