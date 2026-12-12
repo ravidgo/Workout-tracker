@@ -48,3 +48,5 @@ Version 3.3: rest push credentials can be updated while subscribed; local unsubs
 Version 3.4: removes concurrency lock across crypto and network I/O, uses sequence-checked storage transactions, separates encryption from transmission status, detects interrupted work and avoids overwriting newer timers.
 
 Version 3.5: classified, non-secret outbound transport diagnostics and 15-second request timeout. No change to credentials.
+
+Version 3.6: inspect Apple redirects manually; follow only HTTPS same-origin 307/308 redirects, with a bounded hop count. Report other redirects without disclosing endpoint or credentials.

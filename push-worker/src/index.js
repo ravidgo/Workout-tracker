@@ -60,7 +60,18 @@ export class RestAlarm extends DurableObject {
   catch(e){await report('key_or_encryption_error',{reason:['vapid_key_invalid','vapid_pair_mismatch','payload_encryption_error'].includes(e.message)?e.message:'crypto_error'},true);return}
   if(!await report('sending'))return;
   try{
-   const response=await fetch(details.endpoint,{method:'POST',headers:details.headers,body:details.body,redirect:'error',signal:AbortSignal.timeout(15000)});
+   let response;let target=new URL(details.endpoint);const signal=AbortSignal.timeout(15000);
+   for(let hop=0;hop<3;hop++){
+    response=await fetch(target.href,{method:'POST',headers:details.headers,body:details.body,redirect:'manual',signal});
+    if(response.status<300||response.status>=400)break;
+    const location=response.headers.get('Location');
+    if(!location){await report('rejected',{code:response.status,reason:'redirect_without_location'},true);return}
+    let next;try{next=new URL(location,target)}catch{await report('rejected',{code:response.status,reason:'invalid_redirect'},true);return}
+    if(next.protocol!=='https:'||next.origin!==target.origin||next.username||next.password||!next.hostname.endsWith('.push.apple.com')){await report('rejected',{code:response.status,reason:'cross_origin_redirect_blocked'},true);return}
+    if(![307,308].includes(response.status)){await report('rejected',{code:response.status,reason:'redirect_not_post_preserving'},true);return}
+    if(hop===2){await report('rejected',{code:response.status,reason:'redirect_limit'},true);return}
+    target=next;
+   }
    if(response.ok){await report('accepted',{code:response.status},true);return}
    let reason='';try{const body=await response.json();if(typeof body.reason==='string'&&/^[A-Za-z][A-Za-z0-9_ -]{0,79}$/.test(body.reason))reason=body.reason}catch{}
    await report('rejected',{code:response.status,reason},true);
