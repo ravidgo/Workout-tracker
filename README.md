@@ -40,3 +40,5 @@ Version 2.9: Studio open set layout with pill-shaped plus/minus controls, small 
 Version 3.0: optional rest Web Push integration, private Cloudflare Worker source and deployment instructions in PUSH.md. Requires deployment before use.
 
 Version 3.1: authenticated push delivery diagnostics (scheduling versus Apple acceptance, rejection, encryption or network error); omit explicit Content-Length when sending via Workers fetch.
+
+Version 3.2: native Web Crypto RFC 8291 encryption and ES256 VAPID signing instead of Node web-push; explicit key-pair validation and non-secret error codes. Existing credentials unchanged.
