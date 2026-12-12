@@ -50,3 +50,5 @@ Version 3.4: removes concurrency lock across crypto and network I/O, uses sequen
 Version 3.5: classified, non-secret outbound transport diagnostics and 15-second request timeout. No change to credentials.
 
 Version 3.6: inspect Apple redirects manually; follow only HTTPS same-origin 307/308 redirects, with a bounded hop count. Report other redirects without disclosing endpoint or credentials.
+
+Version 3.7: notification title simplified; lime SET branding with PNG manifest and Apple touch icons. iOS may retain installed app icon until refreshed by the OS. Push backend unchanged.
