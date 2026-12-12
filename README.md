@@ -38,3 +38,5 @@ Version 2.8: Studio is the default design. The opening workout exercise overview
 Version 2.9: Studio open set layout with pill-shaped plus/minus controls, small completion indicator and a single separator between exercises. Workout logic unchanged.
 
 Version 3.0: optional rest Web Push integration, private Cloudflare Worker source and deployment instructions in PUSH.md. Requires deployment before use.
+
+Version 3.1: authenticated push delivery diagnostics (scheduling versus Apple acceptance, rejection, encryption or network error); omit explicit Content-Length when sending via Workers fetch.
